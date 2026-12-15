@@ -49,6 +49,40 @@ main {
   flex-direction: column;
 }
 
+/* Title is the hub link. Shell's .dx-title ellipsis must not clip this short name
+   or the 44px tap target / focus ring. */
+.dx-header h1.dx-title {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  min-height: 44px;
+  overflow: visible;
+  text-overflow: clip;
+}
+
+.dx-title-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 4px;
+  margin-left: -4px;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+.dx-title-link:hover,
+.dx-title-link:focus {
+  color: inherit;
+  text-decoration: none;
+}
+
+.dx-title-link:focus-visible {
+  outline: 2px solid var(--dx-accent, #1d4ed8);
+  outline-offset: 2px;
+}
+
 .dx-header .header-meta {
   font-size: 0.78rem;
   color: var(--dx-muted);
